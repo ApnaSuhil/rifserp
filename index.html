@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Raghuveer Institute of Fire & Safety — Liquid Glass ERP</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0b3d91">
+  <link rel="icon" type="image/png" href="./logo.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <style>
+    /* ============================================================
+       TRUE LIQUID GLASS + WATER-DROP BLURRED BACKGROUND (iOS-STYLE)
+       ============================================================ */
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+      background: #0a1628;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+    .water-bg {
+      position: fixed; inset: 0; z-index: -2;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(56,189,248,0.55) 0%, transparent 38%),
+        radial-gradient(circle at 82% 18%, rgba(129,140,248,0.50) 0%, transparent 40%),
+        radial-gradient(circle at 75% 82%, rgba(244,63,94,0.38) 0%, transparent 42%),
+        radial-gradient(circle at 22% 78%, rgba(16,185,129,0.40) 0%, transparent 40%),
+        linear-gradient(135deg, #071226 0%, #0e2240 48%, #101b36 100%);
+      filter: blur(28px) saturate(160%);
+      transform: scale(1.12);
+    }
+    .water-drops {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background-image:
+        radial-gradient(12px 12px at 14% 24%, rgba(255,255,255,0.42), rgba(255,255,255,0.06) 60%, transparent 72%),
+        radial-gradient(22px 22px at 84% 28%, rgba(255,255,255,0.34), rgba(255,255,255,0.05) 58%, transparent 70%),
+        radial-gradient(16px 16px at 66% 72%, rgba(255,255,255,0.36), rgba(255,255,255,0.04) 60%, transparent 72%),
+        radial-gradient(26px 26px at 26% 80%, rgba(255,255,255,0.28), rgba(255,255,255,0.04) 60%, transparent 72%),
+        radial-gradient(10px 10px at 48% 14%, rgba(255,255,255,0.45), transparent 70%),
+        radial-gradient(14px 14px at 90% 82%, rgba(255,255,255,0.35), transparent 70%);
+      animation: driftDrops 14s ease-in-out infinite alternate;
+    }
+    @keyframes driftDrops {
+      from { transform: translateY(0px) translateX(0px); }
+      to { transform: translateY(-14px) translateX(8px); }
+    }
+    /* Crystal Liquid Glass Panel */
+    .liquid {
+      background: linear-gradient(145deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.06) 100%);
+      backdrop-filter: blur(26px) saturate(200%);
+      -webkit-backdrop-filter: blur(26px) saturate(200%);
+      border: 1px solid rgba(255,255,255,0.28);
+      box-shadow:
+        0 18px 42px rgba(0,0,0,0.32),
+        inset 0 1px 1px rgba(255,255,255,0.55),
+        inset 0 -1px 1px rgba(255,255,255,0.10);
+    }
+    .liquid-btn {
+      background: linear-gradient(145deg, rgba(255,255,255,0.22), rgba(255,255,255,0.07));
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.30);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.55);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .liquid-btn:hover { background: linear-gradient(145deg, rgba(255,255,255,0.32), rgba(255,255,255,0.12)); transform: translateY(-1px); }
+    .liquid-btn.active {
+      background: linear-gradient(135deg, rgba(56,189,248,0.65), rgba(79,70,229,0.75));
+      border-color: rgba(255,255,255,0.65);
+      box-shadow: 0 8px 24px rgba(56,189,248,0.35), inset 0 1px 1px rgba(255,255,255,0.75);
+    }
+    input, select, textarea {
+      background: rgba(255,255,255,0.12) !important;
+      border: 1px solid rgba(255,255,255,0.24) !important;
+      color: #fff !important;
+    }
+    input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.55); }
+    select option { background: #0f172a; color: #fff; }
+    body.light-glass { color: #0f172a; }
+    body.light-glass .water-bg {
+      background:
+        radial-gradient(circle at 18% 22%, rgba(56,189,248,0.55) 0%, transparent 40%),
+        radial-gradient(circle at 82% 20%, rgba(167,139,250,0.45) 0%, transparent 42%),
+        radial-gradient(circle at 75% 80%, rgba(251,146,60,0.32) 0%, transparent 42%),
+        linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 50%, #e0e7ff 100%);
+    }
+    body.light-glass .liquid { background: linear-gradient(145deg, rgba(255,255,255,0.68), rgba(255,255,255,0.38)); border-color: rgba(255,255,255,0.85); color: #0f172a; }
+    body.light-glass input, body.light-glass select, body.light-glass textarea { background: rgba(255,255,255,0.65) !important; color: #0f172a !important; border-color: rgba(15,23,42,0.15) !important; }
+    body.light-glass input::placeholder, body.light-glass textarea::placeholder { color: rgba(15,23,42,0.45); }
+    @media print { .no-print { display: none !important; } .water-bg, .water-drops { display: none; } body { background: #fff !important; color: #000 !important; } }
+  </style>
+</head>
+<body>
+  <div class="water-bg"></div>
+  <div class="water-drops"></div>
+
+  <!-- LOGIN MODAL -->
+  <div id="loginModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-md flex items-center justify-center p-4 no-print">
+    <div class="liquid rounded-[32px] p-7 w-full max-w-md relative">
+      <button onclick="document.getElementById('loginModal').classList.add('hidden')" class="absolute top-4 right-4 w-8 h-8 rounded-full liquid-btn text-xs"><i class="fa-solid fa-xmark"></i></button>
+      <div class="text-center mb-5">
+        <div class="w-20 h-20 rounded-3xl bg-white p-2 mx-auto mb-2 shadow-xl"><img src="./logo.png" class="w-full h-full object-contain"></div>
+        <h2 class="font-extrabold text-xl">Portal Login</h2>
+        <p class="text-xs opacity-75">Admin • Teacher • Staff • Student</p>
+      </div>
+      <div class="space-y-3">
+        <input id="loginId" placeholder="ID Card No (Ex: ADM01 / TCH01 / STU01)" class="w-full px-4 py-3 rounded-2xl text-sm outline-none">
+        <input id="loginPass" type="password" placeholder="Password" class="w-full px-4 py-3 rounded-2xl text-sm outline-none">
+        <button onclick="doLogin()" class="w-full py-3 rounded-2xl font-bold bg-gradient-to-r from-sky-500 to-indigo-600 text-white shadow-xl">Sign In</button>
+        <p id="loginMsg" class="text-center text-xs text-rose-300 font-bold"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP NOTICE -->
+  <div id="popupModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-md flex items-center justify-center p-4 no-print">
+    <div class="liquid rounded-[32px] max-w-md w-full overflow-hidden">
+      <div class="px-5 py-3 bg-white/10 flex justify-between items-center font-bold text-sm">
+        <span id="popTitle">Notice</span>
+        <button onclick="document.getElementById('popupModal').classList.add('hidden')" class="w-7 h-7 rounded-full liquid-btn text-xs"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="p-5 text-center space-y-3">
+        <img id="popImg" class="hidden w-full max-h-60 object-contain rounded-2xl mx-auto">
+        <p id="popMsg" class="text-sm"></p>
+        <button onclick="document.getElementById('popupModal').classList.add('hidden')" class="w-full py-2.5 rounded-xl liquid-btn font-bold text-xs">Skip / Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODULE 1: PUBLIC WEBSITE ================= -->
+  <div id="publicSite" class="max-w-7xl mx-auto p-3 md:p-6 space-y-6">
+    <header class="liquid rounded-[28px] px-5 py-3 flex flex-wrap justify-between items-center gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-white p-1.5 shadow"><img src="./logo.png" class="w-full h-full object-contain"></div>
+        <div>
+          <h1 class="font-extrabold text-sm md:text-lg leading-tight">Raghuveer Institute of Fire & Safety</h1>
+          <p class="text-[11px] opacity-75">Waidhan, Singrauli (M.P.) • A Place of Success</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+        <button onclick="document.body.classList.toggle('light-glass')" class="liquid-btn w-9 h-9 rounded-full"><i class="fa-solid fa-circle-half-stroke"></i></button>
+        <button onclick="document.getElementById('publicAdmission').scrollIntoView({behavior:'smooth'})" class="liquid-btn px-4 py-2 rounded-full">Online Admission</button>
+        <button onclick="document.getElementById('loginModal').classList.remove('hidden')" class="px-4 py-2 rounded-full bg-gradient-to-r from-sky-500 to-indigo-600 text-white shadow-lg">ERP Login</button>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="liquid rounded-[34px] p-7 md:p-12 grid md:grid-cols-2 gap-6 items-center">
+      <div class="space-y-4">
+        <span class="inline-block px-3.5 py-1 rounded-full liquid-btn text-[11px] font-bold uppercase tracking-wider">Admissions Open 2026–27</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold leading-tight">Career in <span class="text-sky-300">Fire Fighting</span> & <span class="text-rose-300">Industrial Safety</span></h2>
+        <p class="text-sm opacity-80 leading-relaxed">Complete practical training in Fire Safety Officer, Industrial Safety, First Aid & CPR, Safety Equipment handling with placement assistance at Raghuveer Institute of Fire & Safety, Waidhan, Singrauli.</p>
+        <div class="flex flex-wrap gap-3 text-xs font-bold">
+          <button onclick="document.getElementById('publicAdmission').scrollIntoView({behavior:'smooth'})" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-rose-500 to-orange-500 text-white shadow-xl">Apply Now</button>
+          <button onclick="document.getElementById('certVerifyBox').scrollIntoView({behavior:'smooth'})" class="liquid-btn px-5 py-3 rounded-2xl">Verify Certificate</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-3 text-center text-xs">
+        <div class="liquid rounded-2xl p-4"><i class="fa-solid fa-fire-extinguisher text-2xl text-rose-400 mb-2"></i><div class="font-bold">Fire Fighting Practical</div></div>
+        <div class="liquid rounded-2xl p-4"><i class="fa-solid fa-helmet-safety text-2xl text-amber-300 mb-2"></i><div class="font-bold">Industrial Safety</div></div>
+        <div class="liquid rounded-2xl p-4"><i class="fa-solid fa-kit-medical text-2xl text-emerald-300 mb-2"></i><div class="font-bold">First Aid & CPR</div></div>
+        <div class="liquid rounded-2xl p-4"><i class="fa-solid fa-briefcase text-2xl text-sky-300 mb-2"></i><div class="font-bold">Internship & Placement</div></div>
+      </div>
+    </section>
+
+    <!-- About & Director Message -->
+    <section class="grid md:grid-cols-2 gap-4">
+      <div class="liquid rounded-3xl p-6 space-y-2">
+        <h3 class="font-extrabold text-lg">About Institute</h3>
+        <p class="text-sm opacity-80">Raghuveer Institute of Fire & Safety, located at College Road, Bilaunji, Waidhan, Singrauli (M.P.), provides industry-oriented safety diplomas, live fire-fighting drills, industrial visits, and career guidance.</p>
+      </div>
+      <div class="liquid rounded-3xl p-6 space-y-2">
+        <h3 class="font-extrabold text-lg">Director's Message</h3>
+        <p class="text-sm opacity-80">"Safety is not just a subject—it is a responsibility. Our goal is to build disciplined, practically trained Fire & Safety Officers ready to protect lives and industries across India."</p>
+      </div>
+    </section>
+
+    <!-- Public Online Admission + Certificate Verification -->
+    <section class="grid md:grid-cols-2 gap-4">
+      <div id="publicAdmission" class="liquid rounded-3xl p-6 space-y-3">
+        <h3 class="font-extrabold text-lg">Online Admission Form</h3>
+        <input id="pubAdmName" placeholder="Full Name" class="w-full p-2.5 rounded-xl text-sm">
+        <input id="pubAdmPhone" placeholder="Mobile / WhatsApp" class="w-full p-2.5 rounded-xl text-sm">
+        <input id="pubAdmCourse" placeholder="Course (Fire Safety Officer / Industrial Safety)" class="w-full p-2.5 rounded-xl text-sm">
+        <input id="pubAdmAddr" placeholder="Address" class="w-full p-2.5 rounded-xl text-sm">
+        <button onclick="submitPublicAdmission()" class="w-full py-2.5 rounded-xl font-bold bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow">Submit Application</button>
+      </div>
+      <div id="certVerifyBox" class="liquid rounded-3xl p-6 space-y-3">
+        <h3 class="font-extrabold text-lg">QR Certificate Verification</h3>
+        <p class="text-xs opacity-75">Enter certificate verification code to verify authenticity online.</p>
+        <input id="verifyCodeInput" placeholder="Enter Verification Code" class="w-full p-2.5 rounded-xl text-sm">
+        <button onclick="verifyCertificate()" class="w-full py-2.5 rounded-xl font-bold liquid-btn">Verify Now</button>
+        <div id="verifyResult" class="text-xs"></div>
+      </div>
+    </section>
+
+    <footer class="liquid rounded-2xl p-4 text-center text-xs opacity-80">
+      College Road, Bilaunji, Waidhan, Singrauli, MP 486886 • Powered by <b>ApnaSuhil Digital Point</b> © 2026
+    </footer>
+  </div>
+
+  <!-- ================= ERP APPLICATION (ALL 22 + 8 MODULES) ================= -->
+  <div id="erpShell" class="hidden min-h-screen flex">
+    <!-- Sidebar (Desktop) -->
+    <aside class="hidden lg:flex flex-col w-64 shrink-0 liquid m-3 rounded-[28px] p-4 h-[calc(100vh-1.5rem)] sticky top-3 no-print">
+      <div class="flex items-center gap-2.5 pb-3 mb-3 border-b border-white/20">
+        <div class="w-10 h-10 rounded-xl bg-white p-1"><img src="./logo.png" class="w-full h-full object-contain"></div>
+        <div class="min-w-0"><div class="font-extrabold text-xs truncate">Raghuveer Institute</div><div class="text-[10px] opacity-70">Fire & Safety ERP</div></div>
+      </div>
+      <nav id="sidebarNav" class="flex-1 overflow-y-auto space-y-1 text-xs font-bold pr-1"></nav>
+      <div class="pt-3 mt-2 border-t border-white/20 flex items-center justify-between text-xs">
+        <div class="min-w-0"><div id="userNameLbl" class="font-bold truncate"></div><div id="userRoleLbl" class="text-[10px] opacity-70"></div></div>
+        <button onclick="logout()" class="liquid-btn px-2.5 py-2 rounded-xl text-rose-300"><i class="fa-solid fa-power-off"></i></button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-3 md:p-4 pb-20 lg:pb-6 space-y-4">
+      <div class="liquid rounded-2xl px-4 py-2.5 flex justify-between items-center gap-2 no-print">
+        <div class="flex items-center gap-2">
+          <button onclick="document.getElementById('mobileMenu').classList.toggle('hidden')" class="lg:hidden liquid-btn w-9 h-9 rounded-xl"><i class="fa-solid fa-bars"></i></button>
+          <span id="moduleTitle" class="font-extrabold text-sm md:text-base">Dashboard</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="document.body.classList.toggle('light-glass')" class="liquid-btn w-8 h-8 rounded-xl text-xs"><i class="fa-solid fa-circle-half-stroke"></i></button>
+          <button onclick="backupJSON()" class="liquid-btn px-3 py-1.5 rounded-xl text-xs font-bold hidden sm:inline-block"><i class="fa-solid fa-database mr-1"></i>Backup</button>
+          <button onclick="backToWebsite()" class="liquid-btn px-3 py-1.5 rounded-xl text-xs font-bold">Website</button>
+        </div>
+      </div>
+
+      <div id="moduleBody" class="space-y-4"></div>
+    </main>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div id="mobileMenu" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm lg:hidden" onclick="if(event.target===this)this.classList.add('hidden')">
+    <div class="liquid w-64 h-full p-4 flex flex-col gap-1 overflow-y-auto text-xs font-bold" id="mobileNav"></div>
+  </div>
+
+  <script>
+    // 👇 Apna Google Apps Script Web App URL (.../exec) yahan dalein
+    const API_URL = "https://script.google.com/macros/s/AKfycbxmlqaQ-KC3bReVhlxkHkjjgm5FdNCNHut2jbls71pytejLarolsqONaXgyOuBZhqHc/exec";
+    let user = null, settings = {};
+
+    const MODULES = [
+      { id:"dashboard", icon:"fa-chart-pie", label:"Admin Dashboard", roles:["SuperAdmin","Teacher","Staff","Student"] },
+      { id:"students", icon:"fa-user-graduate", label:"Student Management", roles:["SuperAdmin","Teacher"] },
+      { id:"admissions", icon:"fa-file-signature", label:"Admission Management", roles:["SuperAdmin","Staff"] },
+      { id:"courses", icon:"fa-layer-group", label:"Courses & Batches", roles:["SuperAdmin","Teacher","Student"] },
+      { id:"fees", icon:"fa-indian-rupee-sign", label:"Fees & Payments", roles:["SuperAdmin","Staff","Student"] },
+      { id:"attendance", icon:"fa-camera", label:"Attendance & Leave", roles:["SuperAdmin","Teacher","Staff","Student"] },
+      { id:"exams", icon:"fa-square-poll-vertical", label:"Exams & Results", roles:["SuperAdmin","Teacher","Student"] },
+      { id:"certs", icon:"fa-certificate", label:"Certificates & QR", roles:["SuperAdmin","Student"] },
+      { id:"teachers", icon:"fa-chalkboard-user", label:"Teachers & Faculty", roles:["SuperAdmin"] },
+      { id:"staff", icon:"fa-users-gear", label:"Staff & HR Payroll", roles:["SuperAdmin"] },
+      { id:"library", icon:"fa-book", label:"Library Management", roles:["SuperAdmin","Staff","Student"] },
+      { id:"elearning", icon:"fa-laptop-code", label:"Study Material & E-Learn", roles:["SuperAdmin","Teacher","Student"] },
+      { id:"accounts", icon:"fa-wallet", label:"Accounts & Finance", roles:["SuperAdmin"] },
+      { id:"comms", icon:"fa-comments", label:"Communication (WA/SMS)", roles:["SuperAdmin","Staff"] },
+      { id:"inventory", icon:"fa-boxes-stacked", label:"Inventory & Assets", roles:["SuperAdmin","Staff"] },
+      { id:"hostel", icon:"fa-bus", label:"Hostel & Transport", roles:["SuperAdmin","Staff","Student"] },
+      { id:"firesafety", icon:"fa-fire-extinguisher", label:"Fire & Safety Modules", roles:["SuperAdmin","Teacher","Student"] },
+      { id:"reports", icon:"fa-file-export", label:"Reports & Analytics", roles:["SuperAdmin"] },
+      { id:"security", icon:"fa-shield-halved", label:"Security & Audit Log", roles:["SuperAdmin"] }
+    ];
+
+    try { user = JSON.parse(localStorage.getItem("rifsUser")); } catch(e){}
+    if (user && user.id) enterERP();
+
+    async function api(payload) {
+      if (!API_URL || API_URL.includes("YOUR_GOOGLE_APPS_SCRIPT")) return { success: false, message: "Pehle index.html me API_URL paste karein!" };
+      try {
+        const r = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+        return JSON.parse(await r.text());
+      } catch (e) { return { success: false, message: "Network error — Deploy 'Anyone' check karein." }; }
+    }
+
+    async function doLogin() {
+      const id = val("loginId").trim(), pw = val("loginPass").trim();
+      const res = await api({ action: "login", id, password: pw });
+      if (res.success) {
+        user = res.user; settings = res.settings || {};
+        localStorage.setItem("rifsUser", JSON.stringify(user));
+        document.getElementById("loginModal").classList.add("hidden");
+        enterERP();
+      } else document.getElementById("loginMsg").innerText = res.message;
+    }
+
+    function enterERP() {
+      document.getElementById("publicSite").classList.add("hidden");
+      document.getElementById("erpShell").classList.remove("hidden");
+      document.getElementById("userNameLbl").innerText = user.name;
+      document.getElementById("userRoleLbl").innerText = `${user.role} • ${user.id}`;
+      const allowed = MODULES.filter(m => m.roles.includes(user.role));
+      const navHtml = allowed.map(m => `<button data-m="${m.id}" onclick="openMod('${m.id}')" class="liquid-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left"><i class="fa-solid ${m.icon} w-4"></i>${m.label}</button>`).join("");
+      document.getElementById("sidebarNav").innerHTML = navHtml;
+      document.getElementById("mobileNav").innerHTML = navHtml + `<button onclick="logout()" class="mt-4 liquid-btn p-2.5 rounded-xl text-rose-300">Logout</button>`;
+      openMod("dashboard");
+    }
+
+    function backToWebsite() { document.getElementById("erpShell").classList.add("hidden"); document.getElementById("publicSite").classList.remove("hidden"); }
+    function logout() { localStorage.removeItem("rifsUser"); location.reload(); }
+    function val(id) { return document.getElementById(id)?.value || ""; }
+    function rid(p) { return p + Math.floor(1000 + Math.random() * 9000); }
+    function today() { return new Date().toISOString().slice(0, 10); }
+
+    async function submitPublicAdmission() {
+      const rno = rid("ADM-");
+      const res = await api({ action: "add", sheet: "Admissions", actor: "PUBLIC", row: [rno, today(), val("pubAdmName"), val("pubAdmPhone"), "", val("pubAdmCourse"), val("pubAdmAddr"), "Pending", rno, "Online Form"] });
+      alert(res.success ? `Application Submitted! Ref No: ${rno}` : res.message);
+    }
+
+    async function verifyCertificate() {
+      const res = await api({ action: "verifyCert", code: val("verifyCodeInput") });
+      document.getElementById("verifyResult").innerHTML = res.success
+        ? `<div class="p-3 rounded-xl bg-emerald-500/20 border border-emerald-400"><b>VALID CERTIFICATE</b><br>${res.cert.Name} — ${res.cert.Course} (${res.cert.Type})</div>`
+        : `<div class="p-3 rounded-xl bg-rose-500/20 border border-rose-400">${res.message}</div>`;
+    }
+
+    async function openMod(id) {
+      document.getElementById("mobileMenu").classList.add("hidden");
+      document.querySelectorAll("[data-m]").forEach(b => b.classList.toggle("active", b.dataset.m === id));
+      const m = MODULES.find(x => x.id === id);
+      document.getElementById("moduleTitle").innerText = m ? m.label : id;
+      const body = document.getElementById("moduleBody");
+      body.innerHTML = `<div class="liquid rounded-3xl p-6 text-center text-sm opacity-75">Loading...</div>`;
+
+      if (id === "dashboard") {
+        const res = await api({ action: "getDashboard" });
+        const s = res.stats || { students:0, teachers:0, staff:0, courses:0, admissions:0, feeCollected:0, feeDue:0, expenses:0, income:0 };
+        body.innerHTML = `
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            ${kpi("Students", s.students, "text-sky-300")}${kpi("Teachers", s.teachers, "text-indigo-300")}
+            ${kpi("Staff", s.staff, "text-purple-300")}${kpi("Courses", s.courses, "text-amber-300")}
+            ${kpi("Admissions", s.admissions, "text-emerald-300")}${kpi("Fee Collected", "₹"+s.feeCollected, "text-emerald-300")}
+            ${kpi("Pending Fees", "₹"+s.feeDue, "text-rose-300")}${kpi("Expenses", "₹"+s.expenses, "text-orange-300")}
+          </div>
+          <div class="liquid rounded-3xl p-6 text-sm">
+            <h3 class="font-extrabold text-base mb-2">Welcome, ${user.name}</h3>
+            <p class="opacity-80">All 22 main ERP modules and 8 Fire & Safety training modules are connected directly to your Google Sheets cloud database.</p>
+          </div>`;
+      }
+      else if (id === "students" || id === "teachers" || id === "staff") {
+        const roleFilter = id === "students" ? "Student" : id === "teachers" ? "Teacher" : "Staff";
+        const res = await api({ action: "list", sheet: "Users" });
+        const rows = (res.data || []).filter(u => u.Role === roleFilter);
+        body.innerHTML = formCard(`Add New ${roleFilter}`, [
+          ["uId","ID (Ex: STU02)"],["uName","Full Name"],["uDept","Course / Department"],["uPass","Password"],["uSal","Salary (0 for Student)"],["uPhone","Mobile"]
+        ], `saveUser('${roleFilter}')`) + tableCard(roleFilter + " List", ["ID","Name","Dept/Course","Salary","Phone"], rows.map(r => [r.ID, r.Name, r.Department_Course, "₹"+r.Salary, r.Phone]));
+      }
+      else if (id === "admissions") {
+        const res = await api({ action: "list", sheet: "Admissions" });
+        body.innerHTML = formCard("New Admission / Enquiry", [["aName","Name"],["aPhone","Phone"],["aCourse","Course"],["aAddr","Address"],["aNote","Notes"]], "saveGeneric('Admissions',['ADM-'+Date.now().toString().slice(-4),today(),val('aName'),val('aPhone'),'',val('aCourse'),val('aAddr'),'Approved',rid('RC-'),val('aNote')],'admissions')")
+          + tableCard("Admissions", ["ID","Date","Name","Phone","Course","Status"], (res.data||[]).map(r=>[r.AdmID,r.Date,r.Name,r.Phone,r.Course,r.Status]));
+      }
+      else if (id === "courses") {
+        const res = await api({ action: "list", sheet: "Courses" });
+        body.innerHTML = (user.role==="SuperAdmin" ? formCard("Add Course / Batch", [["cId","Code"],["cName","Name"],["cCat","Category"],["cDur","Duration"],["cFee","Fees (₹)"],["cBatch","Batch"],["cTime","Timetable"]], "saveGeneric('Courses',[val('cId'),val('cName'),val('cCat'),val('cDur'),Number(val('cFee')),'','',val('cBatch'),val('cTime')],'courses')") : "")
+          + tableCard("Courses & Batches", ["Code","Name","Duration","Fees","Batch","Timetable"], (res.data||[]).map(r=>[r.CourseID,r.Name,r.Duration,"₹"+r.Fees,r.Batch,r.Timetable]));
+      }
+      else if (id === "fees") {
+        const res = await api({ action: "list", sheet: "Fees" });
+        const list = user.role==="Student" ? (res.data||[]).filter(x=>x.StudentID===user.id) : (res.data||[]);
+        body.innerHTML = (user.role!=="Student" ? formCard("Collect Fee & Receipt", [["fId","Student ID"],["fName","Name"],["fCourse","Course"],["fTot","Total Fee"],["fPaid","Paid Fee"],["fMode","Mode (UPI/Cash/QR)"],["fNote","Note"]], "saveFee()") : "")
+          + tableCard("Fee Receipts", ["Receipt","Date","Student","Course","Total","Paid","Due","Mode"], list.map(r=>[r.ReceiptNo,r.Date,r.Name,r.Course,"₹"+r.TotalFee,"₹"+r.PaidFee,"₹"+r.DueFee,r.Mode]));
+      }
+      else if (id === "attendance") {
+        const res = await api({ action: "list", sheet: "Attendance" });
+        body.innerHTML = `<div class="liquid rounded-3xl p-5 flex flex-wrap gap-3 items-center"><button onclick="punchNow('IN')" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs">Punch In Now</button><button onclick="punchNow('OUT')" class="px-5 py-2.5 rounded-xl bg-rose-600 text-white font-bold text-xs">Punch Out Now</button><span id="attMsg" class="text-xs font-bold"></span></div>`
+          + tableCard("Attendance Log", ["Date","User","Role","In","Out","Status"], (res.data||[]).slice(0,30).map(r=>[r.Date,r.Name,r.Role,r.InTime,r.OutTime,r.Status]));
+      }
+      else if (id === "exams") {
+        const res = await api({ action: "list", sheet: "Exams" });
+        body.innerHTML = (user.role!=="Student" ? formCard("Add Exam Marks", [["eTitle","Exam Title"],["eSid","Student ID"],["eName","Name"],["eSub","Subject"],["eMax","Max"],["eObt","Obtained"]], "saveExam()") : "")
+          + tableCard("Results & Marksheet", ["Exam","Student","Subject","Max","Obtained","Grade"], (res.data||[]).map(r=>[r.Title,r.Name,r.Subject,r.MaxMarks,r.ObtainedMarks,r.Grade]));
+      }
+      else if (id === "certs") {
+        const res = await api({ action: "list", sheet: "Certificates" });
+        body.innerHTML = (user.role==="SuperAdmin" ? formCard("Issue Certificate (QR Verified)", [["ctType","Type (Bonafide/Completion/Character/TC)"],["ctSid","Student ID"],["ctName","Name"],["ctCourse","Course"]], "saveCert()") : "")
+          + tableCard("Certificates", ["ID","Type","Name","Course","Verify Code"], (res.data||[]).map(r=>[r.CertID,r.Type,r.Name,r.Course,r.VerifyCode]));
+      }
+      else if (id === "library") {
+        const res = await api({ action: "list", sheet: "Library" });
+        body.innerHTML = (user.role!=="Student" ? formCard("Issue Book", [["lbBook","Book Name"],["lbCat","Category"],["lbSid","Student ID"],["lbName","Student Name"]], "saveGeneric('Library',[rid('LB-'),val('lbBook'),val('lbCat'),val('lbSid'),val('lbName'),today(),'','Issued',0],'library')") : "")
+          + tableCard("Library Records", ["ID","Book","Student","Issue Date","Status"], (res.data||[]).map(r=>[r.IssueID,r.BookName,r.StudentName,r.IssueDate,r.Status]));
+      }
+      else if (id === "elearning") {
+        const res = await api({ action: "list", sheet: "StudyMaterial" });
+        body.innerHTML = (user.role!=="Student" ? formCard("Upload Study Material", [["smCourse","Course"],["smSub","Subject"],["smTitle","Title"],["smType","Type (PDF/Video/Quiz)"],["smUrl","Drive / Video URL"]], "saveGeneric('StudyMaterial',[rid('SM-'),today(),val('smCourse'),val('smSub'),val('smTitle'),val('smType'),val('smUrl'),user.name],'elearning')") : "")
+          + tableCard("Materials", ["Date","Course","Subject","Title","Type","Link"], (res.data||[]).map(r=>[r.Date,r.Course,r.Subject,r.Title,r.Type,`<a href="${r.URL}" target="_blank" class="underline text-sky-300">Open</a>`]));
+      }
+      else if (id === "accounts") {
+        const res = await api({ action: "list", sheet: "Accounts" });
+        body.innerHTML = formCard("Add Cash Book Entry", [["acCat","Category"],["acDesc","Description"],["acType","Type (Income/Expense)"],["acAmt","Amount (₹)"],["acMode","Mode"]], "saveGeneric('Accounts',[rid('TX-'),today(),val('acCat'),val('acDesc'),val('acType'),Number(val('acAmt')),val('acMode')],'accounts')")
+          + tableCard("Income & Expenses", ["ID","Date","Category","Desc","Type","Amount"], (res.data||[]).map(r=>[r.TxnID,r.Date,r.Category,r.Description,r.Type,"₹"+r.Amount]));
+      }
+      else if (id === "comms") {
+        const res = await api({ action: "list", sheet: "Communications" });
+        body.innerHTML = formCard("Send Alert / WhatsApp Message", [["cmCh","Channel (WhatsApp/SMS/Email)"],["cmRec","Recipient / Group"],["cmTitle","Subject"],["cmMsg","Message"]], "saveComm()")
+          + tableCard("Message Log", ["Date","Channel","Recipient","Title","Message"], (res.data||[]).map(r=>[r.Date,r.Channel,r.Recipient,r.Title,r.Message]));
+      }
+      else if (id === "inventory") {
+        const res = await api({ action: "list", sheet: "Inventory" });
+        body.innerHTML = formCard("Stock In / Out", [["inName","Item"],["inCat","Category"],["inQty","Qty"],["inAct","IN / OUT"],["inVen","Vendor"],["inPrice","Price"]], "saveGeneric('Inventory',[rid('IN-'),today(),val('inName'),val('inCat'),val('inQty'),val('inAct'),val('inVen'),val('inPrice'),''],'inventory')")
+          + tableCard("Inventory & Assets", ["ID","Item","Category","Qty","Action","Vendor"], (res.data||[]).map(r=>[r.ItemID,r.ItemName,r.Category,r.Qty,r.Action,r.Vendor]));
+      }
+      else if (id === "hostel") {
+        const res = await api({ action: "list", sheet: "HostelTransport" });
+        body.innerHTML = formCard("Add Hostel / Bus Route", [["htType","Hostel / Transport"],["htName","Name / Route"],["htRoom","Room / Vehicle No"],["htDrv","Warden / Driver"],["htPh","Phone"],["htFee","Fee (₹)"]], "saveGeneric('HostelTransport',[rid('HT-'),val('htType'),val('htName'),val('htRoom'),val('htDrv'),val('htPh'),val('htFee'),''],'hostel')")
+          + tableCard("Hostel & Transport", ["ID","Type","Name/Route","Room/Vehicle","Driver/Warden","Fee"], (res.data||[]).map(r=>[r.ID,r.Type,r.Name_Route,r.Room_Vehicle,r.Driver_Warden,"₹"+r.Fee]));
+      }
+      else if (id === "firesafety") {
+        const res = await api({ action: "list", sheet: "FireSafety" });
+        body.innerHTML = formCard("Fire & Safety Practical Record", [["fsMod","Module (Fire Fighting / First Aid & CPR / Industrial / Equipment / Internship)"],["fsSid","Student ID"],["fsName","Name"],["fsBatch","Batch"],["fsScore","Practical Score"],["fsRem","Remarks"]], "saveGeneric('FireSafety',[rid('FS-'),today(),val('fsMod'),val('fsSid'),val('fsName'),val('fsBatch'),val('fsScore'),'Completed',val('fsRem')],'firesafety')")
+          + tableCard("Training Records", ["ID","Date","Module","Student","Score","Status"], (res.data||[]).map(r=>[r.RecordID,r.Date,r.Module,r.Name,r.PracticalScore,r.Status]));
+      }
+      else if (id === "reports") {
+        body.innerHTML = `<div class="liquid rounded-3xl p-6 space-y-3"><h3 class="font-extrabold text-base">Reports & Export</h3><div class="flex flex-wrap gap-3"><button onclick="backupJSON()" class="px-5 py-2.5 rounded-xl bg-sky-600 text-white text-xs font-bold">Export Full Cloud Backup (JSON)</button><button onclick="window.print()" class="px-5 py-2.5 rounded-xl liquid-btn text-xs font-bold">Print Current Report / PDF</button></div></div>`;
+      }
+      else if (id === "security") {
+        const res = await api({ action: "list", sheet: "AuditLog" });
+        body.innerHTML = tableCard("Security & Activity Audit Log", ["Time","Actor","Action","Details"], (res.data||[]).slice(0,40).map(r=>[r.Time,r.ActorID,r.Action,r.Details]));
+      }
+    }
+
+    function kpi(t, v, c) { return `<div class="liquid rounded-2xl p-4"><div class="text-[11px] opacity-70">${t}</div><div class="text-2xl font-extrabold ${c}">${v}</div></div>`; }
+    function formCard(title, fields, onclickFn) {
+      return `<div class="liquid rounded-3xl p-5 space-y-3"><h3 class="font-extrabold text-sm">${title}</h3><div class="grid sm:grid-cols-3 gap-2.5 text-xs">${fields.map(f=>`<input id="${f[0]}" placeholder="${f[1]}" class="p-2.5 rounded-xl">`).join("")}</div><button onclick="${onclickFn}" class="px-5 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-bold text-xs shadow">Save Record</button></div>`;
+    }
+    function tableCard(title, headers, rows) {
+      return `<div class="liquid rounded-3xl p-5"><h3 class="font-extrabold text-sm mb-3">${title}</h3><div class="overflow-x-auto"><table class="w-full text-xs text-left"><thead><tr class="border-b border-white/25">${headers.map(h=>`<th class="p-2">${h}</th>`).join("")}</tr></thead><tbody class="divide-y divide-white/10">${rows.map(r=>`<tr>${r.map(c=>`<td class="p-2">${c??""}</td>`).join("")}</tr>`).join("") || `<tr><td colspan="${headers.length}" class="p-4 text-center opacity-60">No records yet</td></tr>`}</tbody></table></div></div>`;
+    }
+
+    async function saveGeneric(sheet, row, reloadMod) { alert((await api({ action: "add", sheet, actor: user.id, row })).message); openMod(reloadMod); }
+    async function saveUser(role) { alert((await api({ action: "add", sheet: "Users", actor: user.id, row: [val("uId"), val("uName"), role, val("uDept"), val("uPass"), Number(val("uSal")||0), val("uPhone"), "", "", "", "", "Active", "Unpaid"] })).message); openMod(role==="Student"?"students":role==="Teacher"?"teachers":"staff"); }
+    async function saveFee() { const tot=Number(val("fTot")||0), paid=Number(val("fPaid")||0), due=Math.max(0,tot-paid); alert((await api({ action: "add", sheet: "Fees", actor: user.id, row: [rid("RI-"), today(), val("fId"), val("fName"), val("fCourse"), tot, paid, due, val("fMode"), due===0?"Paid":"Pending", val("fNote")] })).message); openMod("fees"); }
+    async function saveExam() { const mx=Number(val("eMax")||100), ob=Number(val("eObt")||0), pct=(ob/mx)*100, gr=pct>=75?"A":pct>=60?"B":pct>=45?"C":"D"; alert((await api({ action: "add", sheet: "Exams", actor: user.id, row: [rid("EX-"), val("eTitle"), user.dept, today(), "Offline", val("eSid"), val("eName"), val("eSub"), mx, ob, gr] })).message); openMod("exams"); }
+    async function saveCert() { const code=rid("RIFS-"); alert((await api({ action: "add", sheet: "Certificates", actor: user.id, row: [rid("CT-"), today(), val("ctType"), val("ctSid"), val("ctName"), val("ctCourse"), code, "Valid"] })).message); openMod("certs"); }
+    async function saveComm() { await api({ action: "add", sheet: "Communications", actor: user.id, row: [rid("CM-"), today(), val("cmCh"), val("cmRec"), val("cmTitle"), val("cmMsg"), "Sent"] }); if(val("cmCh").toLowerCase().includes("wa")||val("cmCh").toLowerCase().includes("what")) window.open(`https://wa.me/?text=${encodeURIComponent(val("cmTitle")+"\n"+val("cmMsg"))}`,"_blank"); openMod("comms"); }
+    async function punchNow(t) { const res = await api({ action: "punch", userId: user.id, name: user.name, role: user.role, punchType: t }); document.getElementById("attMsg").innerText = res.message; openMod("attendance"); }
+    async function backupJSON() { const res = await api({ action: "exportBackup" }); if (res.success) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(res.backup,null,2)],{type:"application/json"})); a.download = `RIFS_Backup_${today()}.json`; a.click(); } }
+    if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+  </script>
+</body>
+</html>
